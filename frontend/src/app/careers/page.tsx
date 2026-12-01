@@ -24,7 +24,7 @@ export default function CareersPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/95 via-navy-950/70 to-navy-950/25" />
         <div className="mx-auto w-full max-w-7xl px-6 pb-14 pt-28 md:pb-20">
           <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold-400">Careers at {firm.name}</p>
-          <h1 className="max-w-3xl font-heading text-4xl font-bold leading-tight text-ivory-100 md:text-5xl">Build Your Legal Career With Us</h1>
+          <h1 className="max-w-3xl font-heading !text-3xl font-bold leading-tight text-ivory-100 md:!text-4xl">Build Your Legal Career With Us</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory-200 md:text-lg">We welcome motivated law students and young legal professionals interested in practical exposure to commercial legal work.</p>
         </div>
       </section>
@@ -36,7 +36,7 @@ export default function CareersPage() {
             <span className="text-gold-600 uppercase tracking-widest text-xs font-semibold block">
               Internship Opportunities
             </span>
-            <h2 className="font-heading text-3xl md:text-4xl text-navy-900 leading-tight">
+            <h2 className="font-heading !text-xl md:!text-2xl text-navy-900 leading-tight">
               A Structured Exposure to Commercial Practice
             </h2>
             <div className="w-12 h-0.5 bg-gold-500"></div>
