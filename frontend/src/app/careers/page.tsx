@@ -1,12 +1,14 @@
 import { Metadata } from 'next';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import { CareerForm } from '@/components/forms/CareerForm';
 import { firm } from '@/data/firm';
 import Image from 'next/image';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/careers', {
+  alternates: { canonical: '/careers' },
   title: `Careers & Legal Internships | ${firm.name}`,
   description: `Explore internship and career opportunities with ${firm.name}. Law students and young legal professionals may submit their applications for consideration.`,
-};
+});
 
 export default function CareersPage() {
   return (

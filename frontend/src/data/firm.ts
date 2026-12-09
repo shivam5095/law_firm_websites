@@ -1,4 +1,5 @@
 import { contact } from '@/config/contact';
+import { SITE_URL } from '@/config/site';
 
 export const firm = {
   name: 'Maurya & Co.',
@@ -10,7 +11,7 @@ export const firm = {
   city: 'Noida',
   state: 'Uttar Pradesh (Delhi NCR)',
   country: 'India',
-  website: 'https://mauryalawchambers.com',
+  website: SITE_URL,
   linkedin: 'https://www.linkedin.com/in/anand-kumar-maurya-1456a11a2/',
   whatsapp: contact.phones[0].replace(/\s/g, ''),
   topBarText: 'Noida • Varanasi | Commercial Arbitration • Banking & Finance • High Courts & Tribunals',

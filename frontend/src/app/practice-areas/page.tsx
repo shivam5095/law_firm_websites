@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import { PageHero } from '@/components/common/PageHero';
 import { PracticeAreasCatalogue } from '@/components/practice-areas/PracticeAreasCatalogue';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/practice-areas', {
+  alternates: { canonical: '/practice-areas' },
   title: 'Practice Areas & Case Handling Methodology',
   description: 'Explore our legal practice areas across banking, debt restructuring, arbitration, infrastructure, commercial disputes, insolvency, capital markets, and financial regulation.',
-};
+});
 
 export default function PracticeAreasPage() {
   return (

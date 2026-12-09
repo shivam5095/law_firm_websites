@@ -1,12 +1,9 @@
 import { MetadataRoute } from 'next';
 import { practiceAreas } from '@/data/practiceAreas';
 import { lawyers } from '@/data/lawyers';
-import { insights } from '@/data/insights';
-import { firm } from '@/data/firm';
+import { SITE_URL } from '@/config/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || firm.website;
-
   const staticPages = [
     '', '/about', '/practice-areas', '/team',
     '/insights', '/publications', '/consultation',
@@ -15,12 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const practiceAreaPages = practiceAreas.map(pa => `/practice-areas/${pa.slug}`);
   const teamPages = lawyers.map(l => `/team/${l.slug}`);
-  const insightPages = insights.map(insight => `/insights/${insight.slug}`);
-
-  const allPages = [...staticPages, ...practiceAreaPages, ...teamPages, ...insightPages];
+  const allPages = [...staticPages, ...practiceAreaPages, ...teamPages];
 
   return allPages.map(path => ({
-    url: `${baseUrl}${path}`,
+    url: `${SITE_URL}${path}`,
     lastModified: new Date(),
     changeFrequency: path === '' ? 'weekly' : 'monthly',
     priority: path === '' ? 1 : path.includes('/') && path.split('/').length > 2 ? 0.6 : 0.8,

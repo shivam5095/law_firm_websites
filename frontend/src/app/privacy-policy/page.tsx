@@ -1,11 +1,13 @@
 // TODO: review with Anand Kumar Maurya before going live
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/common/PageHero';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/privacy-policy', {
+  alternates: { canonical: '/privacy-policy' },
   title: 'Privacy Policy | Maurya & Co.',
   description: 'How Maurya & Co. handles information submitted through this website.',
-};
+});
 
 export default function PrivacyPolicyPage() {
   return (

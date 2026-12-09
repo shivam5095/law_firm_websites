@@ -7,6 +7,7 @@ import { publications } from '@/data/publications';
 import { practiceAreas } from '@/data/practiceAreas';
 import profile from '@/data/anand-profile-content.json';
 import { AnandProfileContent } from '@/components/team/AnandProfileContent';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 
 export async function generateStaticParams() {
   return lawyers.map((lawyer) => ({
@@ -19,20 +20,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const lawyer = lawyers.find((l) => l.slug === slug);
 
   if (!lawyer) {
-    return { title: 'Advocate Not Found' };
+    return withPageOpenGraph('/team', { title: 'Advocate Not Found', alternates: { canonical: '/team' } });
   }
 
   if (slug === 'anand-kumar-maurya') {
-    return {
+    return withPageOpenGraph(`/team/${slug}`, {
       title: `${profile.name}, ${profile.title}`,
       description: profile.intro,
-    };
+      alternates: { canonical: `/team/${slug}` },
+    });
   }
 
-  return {
+  return withPageOpenGraph(`/team/${slug}`, {
     title: `${lawyer.name}, ${lawyer.designation}`,
     description: lawyer.shortBio,
-  };
+    alternates: { canonical: `/team/${slug}` },
+  });
 }
 
 export default async function LawyerProfilePage({ params }: { params: Promise<{ slug: string }> }) {

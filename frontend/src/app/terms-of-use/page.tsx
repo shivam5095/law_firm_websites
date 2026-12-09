@@ -1,11 +1,13 @@
 // TODO: review with Anand Kumar Maurya before going live
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/common/PageHero';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/terms-of-use', {
+  alternates: { canonical: '/terms-of-use' },
   title: 'Terms of Use | Maurya & Co.',
   description: 'Terms governing use of the Maurya & Co. website.',
-};
+});
 
 export default function TermsOfUsePage() {
   return (

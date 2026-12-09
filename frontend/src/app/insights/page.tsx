@@ -1,13 +1,15 @@
 import { Metadata } from 'next';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import { PageHero } from '@/components/common/PageHero';
 import { insights } from '@/data/insights';
 
 const insight = insights[0];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/insights', {
+  alternates: { canonical: '/insights' },
   title: 'Legal Insights & Publications | Premium Indian Law Firm',
   description: insight.summary,
-};
+});
 
 export default function InsightsPage() {
   return (

@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import Image from 'next/image';
 import styles from './about.module.css';
 
 const heroSubtitle = 'A firm founded on one idea. Every client deserves counsel who is present, honest and accountable, from the first conversation to the last.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/about', {
+  alternates: { canonical: '/about' },
   title: 'About the Firm',
   description: heroSubtitle,
-};
+});
 
 export default function AboutPage() {
   return (

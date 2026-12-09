@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/Footer';
 import { FloatingButtons } from '@/components/layout/FloatingButtons';
 import { DisclaimerGate } from '@/components/common/DisclaimerGate';
 import { firm } from '@/data/firm';
+import { SITE_URL } from '@/config/site';
 import './globals.css';
 
 const libreCaslon = Libre_Caslon_Text({
@@ -23,7 +24,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || firm.website),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: {
     default: `${firm.name} — ${firm.tagline}`,
     template: `%s | ${firm.name}`,
@@ -31,6 +33,7 @@ export const metadata: Metadata = {
   description: firm.description,
   openGraph: {
     type: 'website',
+    url: SITE_URL,
     locale: 'en_IN',
     siteName: firm.name,
     title: `${firm.name} — ${firm.tagline}`,

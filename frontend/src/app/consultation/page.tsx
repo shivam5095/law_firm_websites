@@ -1,12 +1,14 @@
 import { Metadata } from 'next';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import { ConsultationForm } from '@/components/forms/ConsultationForm';
 import { MapPin, Info, Phone, Mail } from 'lucide-react';
 import { contact, getMapSearchUrl } from '@/config/contact';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/consultation', {
+  alternates: { canonical: '/consultation' },
   title: 'Request a Consultation',
   description: 'Schedule a consultation with our experienced legal team.',
-};
+});
 
 export default function ConsultationPage() {
   return (

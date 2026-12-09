@@ -10,6 +10,7 @@ import { PracticeHero } from '@/components/practice-areas/PracticeHero';
 import styles from './BankingFinancePage.module.css';
 import * as LucideIcons from 'lucide-react';
 import { Shield, ArrowRight, Scale, Briefcase, FileCheck } from 'lucide-react';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 
 const ebGaramond = EB_Garamond({
   subsets: ['latin'],
@@ -29,13 +30,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const area = practiceAreas.find((p) => p.slug === slug);
 
   if (!area) {
-    return { title: 'Practice Area Not Found' };
+    return withPageOpenGraph('/practice-areas', { title: 'Practice Area Not Found', alternates: { canonical: '/practice-areas' } });
   }
 
-  return {
+  return withPageOpenGraph(`/practice-areas/${slug}`, {
     title: `${area.title} — Strategy & Case Handling`,
     description: area.shortDescription,
-  };
+    alternates: { canonical: `/practice-areas/${slug}` },
+  });
 }
 
 export default async function PracticeAreaPage({ params }: { params: Promise<{ slug: string }> }) {

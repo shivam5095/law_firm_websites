@@ -1,11 +1,13 @@
 import { Metadata } from 'next';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import { PageHero } from '@/components/common/PageHero';
 import { DisclaimerCopy } from '@/components/common/DisclaimerCopy';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/disclaimer', {
+  alternates: { canonical: '/disclaimer' },
   title: 'Disclaimer | Premium Indian Law Firm',
   description: 'Legal disclaimer conforming to the Bar Council of India rules.',
-};
+});
 
 export default function DisclaimerPage() {
   return (

@@ -1,13 +1,15 @@
 import { Metadata } from 'next';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import { PageHero } from '@/components/common/PageHero';
 import Link from 'next/link';
 import Image from 'next/image';
 import { lawyers } from '@/data/lawyers';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/team', {
+  alternates: { canonical: '/team' },
   title: 'Our Team | Premium Indian Law Firm',
   description: 'Meet our team of distinguished legal professionals.',
-};
+});
 
 export default function TeamPage() {
   return (

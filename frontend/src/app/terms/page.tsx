@@ -1,10 +1,12 @@
 import { Metadata } from 'next';
+import { withPageOpenGraph } from '@/config/pageMetadata';
 import { PageHero } from '@/components/common/PageHero';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPageOpenGraph('/terms', {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Use | Premium Indian Law Firm',
   description: 'Terms and conditions for using our website.',
-};
+});
 
 export default function TermsPage() {
   return (

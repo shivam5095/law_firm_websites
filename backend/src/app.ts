@@ -18,9 +18,13 @@ app.use(helmet());
 
 // CORS configuration - Allow only specific frontend and admin origins
 const allowedOrigins = [
-  process.env.FRONTEND_URL || 'http://localhost:3000',
-  process.env.ADMIN_URL || 'http://localhost:3001',
-];
+  'https://mauryaandco.com',
+  'https://www.mauryaandco.com',
+  process.env.FRONTEND_URL,
+  process.env.ADMIN_URL,
+  'http://localhost:3000',
+  'http://localhost:3001',
+].filter((origin): origin is string => Boolean(origin));
 
 app.use(
   cors({
