@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' },
   title: {
-    default: `${firm.name} — ${firm.tagline}`,
+    default: `${firm.name} | Law Firm in Noida & Varanasi`,
     template: `%s | ${firm.name}`,
   },
   description: firm.description,
@@ -60,10 +60,24 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: firm.name,
+  alternateName: ['Maurya and Co', 'Maurya & Co', 'mauryaandco'],
+  url: SITE_URL,
+  description: firm.description,
+  areaServed: ['Noida', 'Varanasi'],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${libreCaslon.variable} ${inter.variable}`} data-scroll-behavior="smooth">
       <body className="min-h-screen flex flex-col font-body antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <DisclaimerGate>
           <a className="skip-link" href="#main-content">Skip to content</a>
           <Navbar />

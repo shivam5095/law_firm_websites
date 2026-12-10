@@ -20,9 +20,13 @@ app.set('trust proxy', 1);
 app.use((0, helmet_1.default)());
 // CORS configuration - Allow only specific frontend and admin origins
 const allowedOrigins = [
-    process.env.FRONTEND_URL || 'http://localhost:3000',
-    process.env.ADMIN_URL || 'http://localhost:3001',
-];
+    'https://mauryaandco.com',
+    'https://www.mauryaandco.com',
+    process.env.FRONTEND_URL,
+    process.env.ADMIN_URL,
+    'http://localhost:3000',
+    'http://localhost:3001',
+].filter((origin) => Boolean(origin));
 app.use((0, cors_1.default)({
     origin: (origin, callback) => {
         // Allow requests with no origin (like mobile apps or curl requests)
