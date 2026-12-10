@@ -7,6 +7,7 @@ export const metadata: Metadata = withPageOpenGraph('/terms-of-use', {
   alternates: { canonical: '/terms-of-use' },
   title: 'Terms of Use | Maurya & Co.',
   description: 'Terms governing use of the Maurya & Co. website.',
+  robots: { index: false, follow: true },
 });
 
 export default function TermsOfUsePage() {

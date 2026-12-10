@@ -6,6 +6,7 @@ export const metadata: Metadata = withPageOpenGraph('/terms', {
   alternates: { canonical: '/terms' },
   title: 'Terms of Use | Premium Indian Law Firm',
   description: 'Terms and conditions for using our website.',
+  robots: { index: false, follow: true },
 });
 
 export default function TermsPage() {

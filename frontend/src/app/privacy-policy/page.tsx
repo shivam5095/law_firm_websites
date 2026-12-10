@@ -7,6 +7,7 @@ export const metadata: Metadata = withPageOpenGraph('/privacy-policy', {
   alternates: { canonical: '/privacy-policy' },
   title: 'Privacy Policy | Maurya & Co.',
   description: 'How Maurya & Co. handles information submitted through this website.',
+  robots: { index: false, follow: true },
 });
 
 export default function PrivacyPolicyPage() {
