@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
       permanent: true,
     }];
   },
+  async headers() {
+    return [
+      {
+        source: '/((?!_next/|images/|sitemap.xml|robots.txt|opengraph-image|favicon.ico|icon.svg).+)',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
