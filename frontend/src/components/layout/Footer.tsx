@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { firm } from '@/data/firm';
 import { practiceAreas } from '@/data/practiceAreas';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { contact } from '@/config/contact';
@@ -19,21 +19,6 @@ const sectionHeadingClass = 'mb-0 font-heading uppercase text-[#B89548] lg:white
 const sectionHeadingStyle = { fontSize: 'clamp(1rem, 1.15vw, 1.3rem)', fontWeight: 700, letterSpacing: '0.14em', lineHeight: 1.3 } as const;
 const footerLinkClass = 'inline-flex min-h-10 min-w-0 items-center gap-2 break-words text-sm text-[#D5D9E0] transition-colors hover:text-[#B89548] focus-visible:outline-2 focus-visible:outline-[#B89548] focus-visible:outline-offset-2';
 const practiceAreaFooterLinkClass = 'inline-flex min-h-10 min-w-0 items-center gap-2 break-words text-sm text-[var(--text-on-dark)] transition-colors hover:text-[#B89548] focus-visible:outline-2 focus-visible:outline-[#B89548] focus-visible:outline-offset-2';
-
-const offices = [
-  {
-    name: 'NOIDA',
-    address: ['C-51, Sector-33,', 'Noida, Uttar Pradesh – 201301.'],
-  },
-  {
-    name: 'VARANASI',
-    address: [
-      'House No. 181, Araganand Colony,',
-      'Yadav Bypass Road,',
-      'Varanasi, Uttar Pradesh – 221011.',
-    ],
-  },
-];
 
 export function Footer() {
   const quickLinkList = (
@@ -80,16 +65,33 @@ export function Footer() {
           <div className="min-w-0">
               <h2 className={sectionHeadingClass} style={sectionHeadingStyle}>Get in Touch</h2>
               <span aria-hidden="true" className="mb-4 mt-2 block h-px w-[30px] bg-[#B89548]" />
-            <ul className="space-y-1 text-sm leading-relaxed text-[#D5D9E0]">
-              {contact.phones.map((phone) => (
-                <li key={phone} className="break-words">
-                  <a href={`tel:${phone.replace(/\s/g, '')}`} className="inline-flex min-h-10 items-center hover:text-[#B89548] focus-visible:outline-2 focus-visible:outline-[#B89548] focus-visible:outline-offset-2">{phone}</a>
-                </li>
-              ))}
-              <li className="break-words">
-                <a href={`mailto:${contact.email}`} className="inline-flex min-h-10 items-center hover:text-[#B89548] focus-visible:outline-2 focus-visible:outline-[#B89548] focus-visible:outline-offset-2">{contact.email}</a>
-              </li>
-            </ul>
+            <div className="space-y-4 text-sm leading-relaxed text-[#D5D9E0]">
+              <div className="flex items-start gap-3">
+                <MapPin aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-[#B89548]" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-[#F5F2EB]">Address</p>
+                  <div className="mt-1 space-y-1 break-words">
+                    {contact.addresses.map((address) => <p key={address}>{address}</p>)}
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Phone aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-[#B89548]" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-[#F5F2EB]">Telephone</p>
+                  <div className="mt-1 space-y-1 break-words">
+                    {contact.phones.map((phone) => <p key={phone}>{phone}</p>)}
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Mail aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-[#B89548]" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-[#F5F2EB]">Email</p>
+                  <p className="mt-1 break-words">{contact.email}</p>
+                </div>
+              </div>
+            </div>
             <a
               href={`https://wa.me/${firm.whatsapp.replace(/\D/g, '')}`}
               target="_blank"
@@ -100,23 +102,6 @@ export function Footer() {
               <span>Connect on WhatsApp</span>
               <ArrowRight aria-hidden="true" size={14} />
             </a>
-            <section aria-labelledby="footer-offices-heading" className="mt-8">
-                <h2 id="footer-offices-heading" className={sectionHeadingClass} style={sectionHeadingStyle}>Our Offices</h2>
-                <span aria-hidden="true" className="mb-4 mt-2 block h-px w-[30px] bg-[#B89548]" />
-              <div className="grid grid-cols-1 gap-3">
-                {offices.map((office) => (
-                  <article key={office.name} className="flex min-w-0 items-start gap-3 rounded-md border border-[#344154] bg-[#081323] p-4">
-                    <MapPin aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-[#B89548]" />
-                    <div className="min-w-0">
-                        <h3 className="mb-1.5 font-heading font-semibold text-[#F5F2EB]" style={{ fontSize: 'clamp(1rem, 1.1vw, 1.25rem)', letterSpacing: '0.04em' }}>{office.name}</h3>
-                      <p className="text-sm leading-relaxed text-[#D5D9E0]">
-                        {office.address.map((line) => <span key={line} className="block break-words">{line}</span>)}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
           </div>
         </div>
       </div>

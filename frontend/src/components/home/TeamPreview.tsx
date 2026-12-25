@@ -18,7 +18,7 @@ export function TeamPreview() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 lg:gap-20 items-center">
           <div className="col-span-1 md:col-span-2 relative aspect-[3/4] w-full max-w-md mx-auto md:max-w-none">
             <Image
-              src={lawyer.image || "/images/team/placeholder.jpg"}
+              src={lawyer.image || "/images/team/anand-kumar-maurya.jpg"}
               alt={lawyer.name}
               fill
               className="object-cover"

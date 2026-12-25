@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { mapLocations, type MapLocation } from './WorldMapLocations';
 // @ts-expect-error d3-geo is installed without optional DefinitelyTyped declarations.
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
@@ -11,6 +11,7 @@ import mapData from './world-map-data.json';
 const WIDTH = 1000;
 const HEIGHT = 500;
 const LOOP_SECONDS = 16;
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 type Point = [number, number];
 type Camera = { x: number; y: number; scale: number };
 type Star = { x: number; y: number; core: number; inner: number; outer: number; speed: number; phase: number; big: boolean };
@@ -33,6 +34,20 @@ const countriesPath = paths(countries) ?? '';
 const hubPoint = points[0];
 const delhi = hubPoint;
 const dubai = points[12];
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
 const betweenDelhiAndDubai: Point = [(delhi[0] + dubai[0]) / 2, (delhi[1] + dubai[1]) / 2];
 const gulfCenter: Point = projection([70, 22]) ?? betweenDelhiAndDubai;
 
@@ -120,18 +135,13 @@ export default function WorldMap() {
   const mapRef = useRef<HTMLDivElement>(null);
   const loopStartRef = useRef<number | null>(null);
   const [inView, setInView] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
   const [isMobile, setIsMobile] = useState(false);
   const [clock, setClock] = useState({ loop: 0, continuous: 0 });
-
-  const toggleMotionPreference = useCallback((event: MediaQueryListEvent) => setReducedMotion(event.matches), []);
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(query.matches);
-    query.addEventListener('change', toggleMotionPreference);
-    return () => query.removeEventListener('change', toggleMotionPreference);
-  }, [toggleMotionPreference]);
 
   useEffect(() => {
     const query = window.matchMedia('(max-width: 639px)');

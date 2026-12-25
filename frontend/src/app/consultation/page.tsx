@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { withPageOpenGraph } from '@/config/pageMetadata';
 import { ConsultationForm } from '@/components/forms/ConsultationForm';
 import { MapPin, Info, Phone, Mail } from 'lucide-react';
-import { contact, getMapSearchUrl } from '@/config/contact';
+import { contact } from '@/config/contact';
 
 export const metadata: Metadata = withPageOpenGraph('/consultation', {
   alternates: { canonical: '/consultation' },
@@ -12,7 +12,7 @@ export const metadata: Metadata = withPageOpenGraph('/consultation', {
 
 export default function ConsultationPage() {
   return (
-    <main className="min-h-screen">
+    <main className="pb-12 md:pb-16">
       {/* Page Hero */}
       <section className="flex min-h-[40svh] items-center bg-navy-900 text-white py-12 lg:min-h-[50vh]">
         <div className="container mx-auto px-4 md:px-8 max-w-7xl">
@@ -50,15 +50,9 @@ export default function ConsultationPage() {
                       <p className="font-medium text-charcoal-900">Address</p>
                       <div className="mt-1 space-y-2 text-charcoal-600 leading-relaxed">
                         {contact.addresses.map((address) => (
-                          <a
-                            key={address}
-                            href={getMapSearchUrl(address)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="block break-words hover:text-navy-900 focus-visible:outline-2 focus-visible:outline-gold-500 focus-visible:outline-offset-2"
-                          >
+                          <p key={address} className="break-words">
                             {address}
-                          </a>
+                          </p>
                         ))}
                       </div>
                     </div>
@@ -70,9 +64,9 @@ export default function ConsultationPage() {
                       <p className="font-medium text-charcoal-900">Telephone</p>
                       <div className="mt-1 space-y-1 text-charcoal-600 leading-relaxed">
                         {contact.phones.map((phone) => (
-                          <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`} className="block hover:text-navy-900 focus-visible:outline-2 focus-visible:outline-gold-500 focus-visible:outline-offset-2">
+                          <p key={phone}>
                             {phone}
-                          </a>
+                          </p>
                         ))}
                       </div>
                     </div>
@@ -82,9 +76,9 @@ export default function ConsultationPage() {
                     <Mail className="w-5 h-5 text-gold-500 mt-1 mr-4 shrink-0" />
                     <div className="min-w-0">
                       <p className="font-medium text-charcoal-900">Email</p>
-                      <a href={`mailto:${contact.email}`} className="mt-1 block break-words text-charcoal-600 leading-relaxed hover:text-navy-900 focus-visible:outline-2 focus-visible:outline-gold-500 focus-visible:outline-offset-2">
+                      <p className="mt-1 break-words text-charcoal-600 leading-relaxed">
                         {contact.email}
-                      </a>
+                      </p>
                     </div>
                   </div>
 

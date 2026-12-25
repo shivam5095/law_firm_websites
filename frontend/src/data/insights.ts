@@ -8,12 +8,14 @@ export type Insight = {
   source: string;
   date: string;
   category?: string;
+  image: string;
+  imageAlt: string;
 };
 
 export const insights: Insight[] = [
   {
-    id: 'taj-nadesar-us-delegation-2026',
-    slug: 'an-evening-with-a-us-delegation-at-taj-nadesar-palace-varanasi',
+    id: 'us-delegation-evening-taj-nadesar-palace-varanasi',
+    slug: 'us-delegation-evening-taj-nadesar-palace-varanasi',
     title: 'An Evening with a US Delegation at Taj Nadesar Palace, Varanasi',
     summary: 'Our founder joined a visiting delegation from the United States for an evening of conversation at Taj Nadesar Palace, Varanasi.',
     body: [
@@ -24,5 +26,8 @@ export const insights: Insight[] = [
     author: 'Anand Kumar Maurya',
     source: 'Maurya & Co.',
     date: 'October 2026',
+    category: 'Firm News',
+    image: '/images/insights/taj-nadesar-delegation.jpg',
+    imageAlt: 'An evening gathering at Taj Nadesar Palace, Varanasi',
   },
 ];

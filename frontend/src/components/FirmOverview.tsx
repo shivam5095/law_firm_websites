@@ -1,9 +1,6 @@
 import Image from 'next/image';
-import { Great_Vibes } from 'next/font/google';
 import { firm } from '@/data/firm';
 import styles from './FirmOverview.module.css';
-
-const greatVibes = Great_Vibes({ subsets: ['latin'], weight: '400' });
 
 type FirmOverviewProps = {
   headingLevel?: 'h2' | 'h3';

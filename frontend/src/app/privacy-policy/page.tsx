@@ -12,10 +12,10 @@ export const metadata: Metadata = withPageOpenGraph('/privacy-policy', {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-ivory-50 pb-20">
+    <main className="bg-ivory-50 pb-12 md:pb-16">
       <PageHero title="Privacy Policy" description="How information submitted through this website is handled." />
       <section className="mx-auto max-w-4xl px-6 py-12 md:py-20">
-        <article className="prose prose-lg max-w-none border border-charcoal-200 bg-white p-6 shadow-sm prose-headings:font-heading prose-headings:text-navy-900 prose-p:text-charcoal-700 prose-li:text-charcoal-700 sm:p-10">
+        <article className="prose prose-base max-w-none border border-charcoal-200 bg-white p-6 shadow-sm prose-headings:font-heading prose-headings:text-navy-900 prose-p:text-charcoal-700 prose-li:text-charcoal-700 sm:p-10">
           <p className="text-sm text-charcoal-500">Last updated: November 12, 2026</p>
           <h2>Information we collect</h2>
           <p>If you submit a consultation request or contact form, we may collect your name, email address, phone number, and message. If you apply through the careers form, we may also collect information in your application and your resume or other files you choose to submit. Please do not send confidential, commercially sensitive, or privileged information through these forms.</p>

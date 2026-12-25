@@ -12,10 +12,10 @@ export const metadata: Metadata = withPageOpenGraph('/terms-of-use', {
 
 export default function TermsOfUsePage() {
   return (
-    <main className="min-h-screen bg-ivory-50 pb-20">
+    <main className="bg-ivory-50 pb-12 md:pb-16">
       <PageHero title="Terms of Use" description="Please read these terms before using this website." />
       <section className="mx-auto max-w-4xl px-6 py-12 md:py-20">
-        <article className="prose prose-lg max-w-none border border-charcoal-200 bg-white p-6 shadow-sm prose-headings:font-heading prose-headings:text-navy-900 prose-p:text-charcoal-700 prose-li:text-charcoal-700 sm:p-10">
+        <article className="prose prose-base max-w-none border border-charcoal-200 bg-white p-6 shadow-sm prose-headings:font-heading prose-headings:text-navy-900 prose-p:text-charcoal-700 prose-li:text-charcoal-700 sm:p-10">
           <p className="text-sm text-charcoal-500">Last updated: November 12, 2026</p>
           <h2>Purpose of this website</h2>
           <p>This website provides general information about Maurya &amp; Co., Advocates and Legal Consultants, its practice, and its publications. It is not legal advice. Please consult a qualified legal professional about your specific circumstances.</p>

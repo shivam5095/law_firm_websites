@@ -6,7 +6,7 @@ export function PublicationCard({ publication, homepagePreview = false }: { publ
   const readLabel = isAmazonBook ? 'View on Amazon' : `Read on ${publication.publication}`;
 
   return (
-    <article className="group flex h-full flex-col border border-charcoal-100 bg-white p-8 transition-colors hover:border-gold-300">
+    <article className={`group flex h-full flex-col border border-charcoal-100 bg-white p-8 ${homepagePreview ? 'transition-colors hover:border-gold-300' : 'shadow-sm transition-shadow hover:shadow-md'}`}>
       <div className="mb-4 flex items-center justify-between gap-4 text-sm text-charcoal-500">
         <span className="font-medium text-gold-600">{publication.publication}</span>
         <span className="shrink-0">{publication.dateLabel}</span>

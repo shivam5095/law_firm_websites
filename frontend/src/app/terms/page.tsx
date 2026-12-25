@@ -11,11 +11,11 @@ export const metadata: Metadata = withPageOpenGraph('/terms', {
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-ivory-50 pb-20">
-      <PageHero title="Terms of Use" />
+    <main className="bg-ivory-50 pb-12 md:pb-16">
+      <PageHero title="Terms of Use" description="Please read these terms before using this website." />
 
       <section className="py-20 max-w-4xl mx-auto px-6">
-        <div className="bg-white p-10 border border-charcoal-200 shadow-sm prose prose-lg prose-headings:font-heading prose-headings:text-navy-900 prose-p:text-charcoal-700 max-w-none">
+        <div className="bg-white p-6 sm:p-10 border border-charcoal-200 shadow-sm prose prose-base prose-headings:font-heading prose-headings:text-navy-900 prose-p:text-charcoal-700 max-w-none">
           <h2>1. Acceptance of Terms</h2>
           <p>
             By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement. In addition, when using these particular services, you shall be subject to any posted guidelines or rules applicable to such services.

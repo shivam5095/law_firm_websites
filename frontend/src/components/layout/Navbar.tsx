@@ -35,6 +35,7 @@ const headerThemes: Record<string, 'overlay' | 'solid'> = {
   '/disclaimer': 'overlay',
   '/privacy-policy': 'overlay',
   '/terms': 'overlay',
+  '/terms-of-use': 'overlay',
 };
 
 export function Navbar() {
@@ -44,9 +45,7 @@ export function Navbar() {
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const routeRoot = pathname.split('/').slice(0, 2).join('/') || '/';
-  const startTheme = pathname.startsWith('/insights/')
-    ? 'solid'
-    : headerThemes[pathname] ?? headerThemes[routeRoot] ?? 'solid';
+  const startTheme = headerThemes[pathname] ?? headerThemes[routeRoot] ?? 'solid';
   const isOverlay = startTheme === 'overlay' && !isScrolled;
 
   const closeMenu = useCallback(() => {

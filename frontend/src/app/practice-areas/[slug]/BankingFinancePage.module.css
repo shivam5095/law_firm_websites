@@ -3,7 +3,7 @@
 .bankingFinancePage h3,
 .bankingFinancePage h4 {
   color: #0b1530;
-  font-family: var(--font-heading), Georgia, serif;
+  font-family: 'Libre Caslon Text', Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
